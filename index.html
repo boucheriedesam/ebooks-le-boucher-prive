@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="google-site-verification" content="KsFkNN_MXb88lH2KeTawdALsIc2XUkGuwJ85FPCtB8g" />
+    <link rel="icon" href="data:," />
+    <title>Les ebooks du Boucher Privé — Sam, boucher depuis 13 ans</title>
+    <meta name="description" content="11 ebooks de boucherie par Sam — Le Boucher Privé, boucher depuis 13 ans. Coupes, cuissons, marinades, barbecue, charcuterie maison… 9,99 € l'ebook ou le pack complet à 29,99 € TTC, envoyé par e-mail après paiement." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --terra:#a2765a;
+        --terra-deep:#7c5a41;
+        --terra-deeper:#5f4230;
+        --cream:#fbf7f0;
+        --cream-soft:#f3e9da;
+        --cream-card:#fffdf9;
+        --ink:#2e2016;
+        --ink-soft:#6d5747;
+        --line:rgba(162,118,90,.30);
+        --line-soft:rgba(162,118,90,.18);
+        --green:#3d6b1f;
+        --shadow-cover:0 8px 16px rgba(84,58,38,.26), 0 2px 6px rgba(84,58,38,.16);
+        --shadow-card:0 1px 4px rgba(84,58,38,.06), 0 8px 20px rgba(84,58,38,.08);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --terra:#a2765a;
+          --terra-deep:#7c5a41;
+          --terra-deeper:#5f4230;
+          --cream:#fbf7f0;
+          --cream-soft:#f3e9da;
+          --cream-card:#fffdf9;
+          --ink:#2e2016;
+          --ink-soft:#6d5747;
+          --line:rgba(162,118,90,.30);
+          --line-soft:rgba(162,118,90,.18);
+          --green:#3d6b1f;
+          --shadow-cover:0 8px 16px rgba(84,58,38,.26), 0 2px 6px rgba(84,58,38,.16);
+          --shadow-card:0 1px 4px rgba(84,58,38,.06), 0 8px 20px rgba(84,58,38,.08);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        font-family:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background:var(--cream);
+        color:var(--ink);
+        -webkit-font-smoothing:antialiased;
+      }
+      .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+      /* ---------- Sticky buy bar (apparaît au scroll) ---------- */
+      .sticky-bar{
+        position:fixed;top:0;left:0;right:0;z-index:50;
+        background:rgba(251,247,240,.96);
+        border-bottom:1px solid var(--line);
+        box-shadow:0 8px 24px rgba(84,58,38,.10);
+        transform:translateY(-110%);
+        transition:transform .25s ease;
+      }
+      .sticky-bar.show{transform:translateY(0)}
+      .sticky-inner{
+        max-width:1240px;margin:0 auto;padding:8px 20px;
+        display:flex;align-items:center;gap:16px;
+      }
+      .sticky-title{
+        font-family:"Playfair Display", Georgia, serif;font-weight:700;
+        font-size:1rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+      }
+      .sticky-price{margin-left:auto;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+      .sticky-price s{color:var(--ink-soft);font-size:.92rem}
+      .sticky-price strong{
+        font-family:"Playfair Display", Georgia, serif;font-size:1.35rem;font-weight:800;color:var(--terra-deep);
+      }
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:8px;
+        min-height:40px;padding:8px 18px;border-radius:999px;border:0;cursor:pointer;
+        font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;
+        background:var(--terra-deep);color:#fff;
+        box-shadow:0 6px 14px rgba(124,90,65,.28);
+        transition:background .15s ease, transform .15s ease, box-shadow .15s ease;
+        white-space:nowrap;
+      }
+      .btn:hover{background:var(--terra-deeper);box-shadow:0 8px 18px rgba(95,66,48,.32)}
+      .btn:active{transform:scale(.98)}
+      .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+      .btn-small{min-height:38px;padding:7px 18px;font-size:.92rem}
+
+      /* ---------- Hero compact ---------- */
+      header.hero{
+        padding:12px 0 10px;
+        border-bottom:1px solid var(--line-soft);
+      }
+      .hero-top{
+        display:grid;grid-template-columns:1fr 250px;gap:24px;align-items:center;
+      }
+      .hero-copy{text-align:left}
+      .kicker{
+        display:inline-block;font-size:.62rem;font-weight:700;letter-spacing:.2em;
+        text-transform:uppercase;color:var(--terra-deep);
+        border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+        background:var(--cream-card);
+      }
+      h1{
+        font-family:"Playfair Display", Georgia, serif;font-weight:800;
+        font-size:clamp(1.45rem, 2.6vw, 1.9rem);line-height:1.05;margin:7px 0 4px;
+        color:var(--terra-deep);letter-spacing:-.01em;
+      }
+      .hook{
+        font-family:"Playfair Display", Georgia, serif;font-style:italic;font-weight:600;
+        font-size:clamp(.95rem, 1.6vw, 1.08rem);line-height:1.25;margin:0;color:var(--ink);
+      }
+      .intro{margin:9px 0 0;font-size:.8rem;line-height:1.35;color:var(--ink-soft)}
+      .intro strong{color:var(--ink)}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;align-items:center}
+      .btn-ghost{
+        background:transparent;color:var(--terra-deep);
+        border:1.5px solid var(--terra-deep);box-shadow:none;
+      }
+      .btn-ghost:hover{background:var(--cream-soft);color:var(--terra-deeper);box-shadow:none}
+      .hero-facts{
+        display:flex;flex-wrap:wrap;gap:4px 0;margin:8px 0 0;padding:0;list-style:none;
+      }
+      .hero-facts li{
+        font-size:.78rem;font-weight:600;color:var(--ink);
+        padding:1px 12px;border-left:1px solid var(--line);
+      }
+      .hero-facts li:first-child{padding-left:0;border-left:0}
+      /* Petit éventail de couvertures */
+      .hero-covers{position:relative;height:118px}
+      .hero-covers img{
+        position:absolute;top:50%;left:50%;
+        width:62px;aspect-ratio:909/1287;object-fit:cover;object-position:top center;
+        border-radius:4px;box-shadow:var(--shadow-cover);
+        background:var(--cream-soft);
+      }
+      .hero-covers .cov-back-l{transform:translate(-118%, -52%) rotate(-11deg);z-index:1}
+      .hero-covers .cov-back-r{transform:translate(18%, -52%) rotate(11deg);z-index:1}
+      .hero-covers .cov-mid-l{transform:translate(-88%, -50%) rotate(-5.5deg);z-index:2}
+      .hero-covers .cov-mid-r{transform:translate(-12%, -50%) rotate(5.5deg);z-index:2}
+      .hero-covers .cov-front{
+        transform:translate(-50%, -50%) rotate(0deg);z-index:3;width:72px;
+        box-shadow:0 14px 26px rgba(84,58,38,.32), 0 4px 10px rgba(84,58,38,.18);
+      }
+      .hero-badge{
+        position:absolute;z-index:4;right:0;bottom:0;
+        background:var(--terra-deep);color:#fff;border-radius:10px;
+        padding:5px 10px;box-shadow:0 10px 20px rgba(95,66,48,.32);
+        text-align:left;line-height:1.2;
+      }
+      .hero-badge .hb-price{
+        font-family:"Playfair Display", Georgia, serif;font-size:1rem;font-weight:800;display:block;
+      }
+      .hero-badge .hb-label{font-size:.66rem;font-weight:600;opacity:.92}
+      .hero-badge s{opacity:.75;font-weight:400}
+
+      /* ---------- Zone principale : grille + pack ---------- */
+      .layout{padding:12px 0 6px}
+      .section-head{display:flex;align-items:baseline;gap:8px 14px;flex-wrap:wrap;margin:0 0 10px}
+      .section-title{
+        font-family:"Playfair Display", Georgia, serif;font-weight:700;
+        font-size:1.18rem;margin:0;color:var(--terra-deep);
+      }
+      .section-sub{color:var(--ink-soft);margin:0;line-height:1.4;font-size:.8rem}
+
+      /* ---------- Cartes compactes ---------- */
+      .grid{
+        display:grid;gap:10px;
+        grid-template-columns:repeat(4, 1fr);
+      }
+      .card{
+        background:var(--cream-card);color:var(--ink);
+        border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+        box-shadow:var(--shadow-card);
+        display:flex;flex-direction:row;gap:0;
+        transition:box-shadow .2s ease, transform .2s ease;
+      }
+      .card:hover{
+        box-shadow:0 3px 8px rgba(84,58,38,.08), 0 14px 30px rgba(84,58,38,.14);
+        transform:translateY(-2px);
+      }
+      .card figure{
+        margin:0;padding:8px 0 8px 8px;position:relative;flex:0 0 auto;
+        display:flex;align-items:flex-start;
+      }
+      .card figure img{
+        display:block;width:50px;
+        aspect-ratio:909/1287;object-fit:cover;object-position:top center;
+        border-radius:3px;box-shadow:var(--shadow-cover);
+      }
+      .card-num-chip{
+        position:absolute;top:5px;left:5px;z-index:2;
+        background:var(--terra-deep);color:#fff;
+        font-size:.54rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+        border-radius:999px;padding:2px 6px;
+      }
+      .card-body{padding:8px 10px 8px 8px;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+      .card h2{
+        font-family:"Playfair Display", Georgia, serif;font-weight:700;
+        font-size:.84rem;line-height:1.2;margin:0;color:var(--ink);
+        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      }
+      .card .accroche{
+        font-style:italic;color:var(--ink-soft);line-height:1.3;margin:0;font-size:.72rem;
+        display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      }
+      .card .meta{font-size:.68rem;color:var(--ink-soft);margin:0}
+      .buy-row{
+        margin-top:auto;padding-top:5px;
+        display:flex;align-items:center;justify-content:space-between;gap:8px;
+      }
+      .price{font-family:"Playfair Display", Georgia, serif;font-size:1.02rem;font-weight:800;color:var(--terra-deep);line-height:1}
+      .price small{display:block;font-family:"Source Sans 3",sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
+      .buy-row .btn{min-height:30px;padding:5px 12px;font-size:.8rem}
+      .btn-soon{
+        background:#ece1cd;color:#93765c;cursor:not-allowed;box-shadow:none;
+      }
+      .btn-soon:hover{background:#ece1cd;box-shadow:none}
+      .status{font-size:.66rem;margin:0;color:var(--ink-soft)}
+      .status.ok{color:var(--green);font-weight:700}
+
+      /* ---------- Pack compact (colonne latérale) ---------- */
+      .pack{
+        background:var(--cream-card);color:var(--ink);
+        border:2px solid var(--terra);border-radius:18px;
+        box-shadow:0 16px 36px rgba(84,58,38,.14);
+        padding:14px 16px 12px;margin-top:16px;
+      }
+      .pack-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+      .pack-kicker{
+        display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.16em;
+        text-transform:uppercase;color:#fff;background:var(--terra-deep);border-radius:999px;
+        padding:5px 11px;margin:0;
+      }
+      .pack-pop{
+        display:inline-block;font-size:.64rem;font-weight:800;letter-spacing:.16em;
+        text-transform:uppercase;color:var(--terra-deeper);background:var(--cream-soft);
+        border:1px solid var(--terra);border-radius:999px;padding:5px 11px;
+      }
+      .pack h2{
+        font-family:"Playfair Display", Georgia, serif;font-weight:800;
+        font-size:1.25rem;line-height:1.12;margin:0 0 6px;color:var(--terra-deep);
+      }
+      .pack-desc{margin:0 0 10px;line-height:1.45;color:var(--ink-soft);font-size:.82rem}
+      .pack-desc strong{color:var(--ink)}
+      .pack-list{
+        list-style:none;margin:0 0 12px;padding:0;
+        border-top:1px solid var(--line-soft);
+        display:grid;grid-template-columns:repeat(3, 1fr);column-gap:22px;
+      }
+      .pack-list li{
+        display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+        padding:3px 1px;border-bottom:1px solid var(--line-soft);font-size:.74rem;line-height:1.3;
+      }
+      .pack-list .pack-item-title{font-weight:600}
+      .pack-list .pack-item-num{color:var(--terra);font-weight:700;font-size:.64rem;letter-spacing:.06em;text-transform:uppercase;margin-right:5px;white-space:nowrap}
+      .pack-list .pack-item-price{font-weight:700;color:var(--terra-deep);white-space:nowrap}
+      .pack-buy{
+        background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
+        display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;
+      }
+      .pack-prices{display:flex;flex-direction:row;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+      .pack-old{font-size:.85rem;color:var(--ink-soft)}
+      .pack-old s{text-decoration-thickness:2px;text-decoration-color:var(--terra)}
+      .pack-old-label{font-size:.72rem;color:var(--ink-soft)}
+      .pack-price{
+        font-family:"Playfair Display", Georgia, serif;font-size:1.6rem;font-weight:800;
+        color:var(--terra-deep);line-height:1;
+      }
+      .pack-price small{
+        display:block;font-family:"Source Sans 3",sans-serif;font-size:.58rem;font-weight:700;
+        letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px;
+      }
+      .pack-save{
+        display:inline-block;background:var(--green);color:#fff;
+        font-size:.76rem;font-weight:700;border-radius:999px;padding:4px 11px;width:fit-content;
+      }
+      .pack-cta{display:flex;flex-direction:row;align-items:center;gap:12px;margin-left:auto;flex-wrap:wrap}
+      .btn-pack{min-height:44px;font-size:1rem;padding:10px 26px}
+      .pack-status{margin:0;font-size:.78rem;line-height:1.4;color:var(--ink-soft)}
+      .pack-status strong{color:var(--ink)}
+      .pack-note{margin:10px 0 0;font-size:.76rem;color:var(--ink-soft);line-height:1.45}
+
+      /* ---------- Footer ---------- */
+      footer{padding:14px 0 22px;text-align:center}
+      .delivery{
+        display:inline-block;border:1px solid var(--line);border-radius:12px;
+        background:var(--cream-card);
+        padding:10px 18px;font-size:.92rem;font-weight:600;color:var(--ink);max-width:560px;line-height:1.45;
+      }
+      .foot-author{margin:10px 0 0;color:var(--ink-soft);font-size:.85rem}
+      .foot-contact{margin:12px 0 0;font-size:.92rem;font-weight:600;color:var(--ink)}
+      .foot-contact a{color:var(--terra-deep);text-decoration:underline;text-underline-offset:2px}
+      .foot-contact a:hover{color:var(--terra-deeper)}
+      .foot-returns{margin:8px auto 0;max-width:560px;font-size:.85rem;line-height:1.5;color:var(--ink-soft)}
+      .foot-returns a{color:var(--terra-deep);text-decoration:underline;text-underline-offset:2px}
+
+      @media (max-width:1150px){
+        .grid{grid-template-columns:repeat(3, 1fr)}
+      }
+      @media (max-width:900px){
+        .hero-top{grid-template-columns:1fr;gap:10px}
+        .hero-covers{height:104px;max-width:320px;margin:0 auto;width:100%}
+        .pack-list{grid-template-columns:repeat(2, 1fr)}
+        .pack-cta{margin-left:0}
+      }
+      @media (max-width:760px){
+        .grid{grid-template-columns:repeat(2, 1fr)}
+      }
+      @media (max-width:560px){
+        .wrap{padding:0 14px}
+        header.hero{padding:10px 0 8px}
+        .hero-covers{display:none}
+        .intro{display:none}
+        .hero-facts{display:none}
+        .card{flex-direction:column}
+        .card figure{padding:8px 10px 0;justify-content:center}
+        .card figure img{width:60px}
+        .card-body{padding:8px 10px 10px}
+        .buy-row{flex-wrap:wrap}
+        .buy-row .btn{flex:1}
+        .pack-list{grid-template-columns:1fr}
+        .pack-buy{flex-direction:column;align-items:stretch}
+        .pack-cta{flex-direction:column;align-items:stretch}
+        .btn-pack{width:100%}
+        .pack-status{text-align:center}
+        .sticky-title{display:none}
+        .sticky-price{margin-left:0}
+        .sticky-inner{padding:7px 14px;justify-content:space-between}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .btn,.card,.sticky-bar{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+      <div class="sticky-inner">
+        <span class="sticky-title">Les 11 ebooks — Le pack complet</span>
+        <span class="sticky-price"><s>109,89 €</s><strong>29,99 €</strong></span>
+        <a class="btn btn-small" href="https://buy.stripe.com/8x228qfQSgWY1qC2hi4ZG04" target="_blank" rel="noopener" tabindex="-1">Acheter le pack</a>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-top">
+        <div class="hero-copy">
+          <span class="kicker">E-books · Le Boucher Privé</span>
+          <h1>Les ebooks du Boucher Privé</h1>
+          <p class="hook">« Ne paie plus jamais le prix d'un faux-filet pour une semelle. »</p>
+          <div class="hero-ctas">
+            <a class="btn" href="#pack">Le pack complet — 29,99 €</a>
+            <a class="btn btn-ghost" href="#collection">Voir les 11 ebooks</a>
+          </div>
+          <ul class="hero-facts">
+            <li>11 ebooks</li>
+            <li>9,99 € TTC l'ebook</li>
+            <li>Pack complet : 29,99 € TTC</li>
+            <li>Format PDF</li>
+            <li>Envoyé par e-mail après paiement</li>
+          </ul>
+        </div>
+        <div class="hero-covers" aria-hidden="true">
+          <img class="cov-back-l" src="assets/le-barbecue-parfait-01.jpg" alt="" />
+          <img class="cov-back-r" src="assets/les-sauces-du-boucher-01.jpg" alt="" />
+          <img class="cov-mid-l" src="assets/les-10-coupes-de-boeuf-01.jpg" alt="" />
+          <img class="cov-mid-r" src="assets/la-volaille-fermiere-01.jpg" alt="" />
+          <img class="cov-front" src="assets/les-7-secrets-des-bouchers-parisiens-01.jpg" alt="" />
+          <div class="hero-badge">
+            <span class="hb-label">Le pack complet · <s>109,89 €</s></span>
+            <span class="hb-price">29,99 €</span>
+          </div>
+        </div>
+        </div>
+        <p class="intro">
+          Je suis <strong>Sam</strong>, boucher depuis <strong>13 ans</strong>. Dans ces ebooks, je te transmets
+          ce que les bouchers gardent pour eux : les bons morceaux, les bonnes cuissons, et comment payer
+          ta viande moins cher sans jamais sacrifier le goût. Un ebook, un sujet, zéro blabla — que du concret
+          à appliquer dès ta prochaine visite chez le boucher.
+        </p>
+      </header>
+
+      <div class="layout">
+        <main>
+          <div class="section-head" id="collection">
+            <h2 class="section-title">La collection complète</h2>
+            <p class="section-sub">Chaque ebook à 9,99 € l'unité — ou le pack complet juste en dessous. Commence par « Les 7 secrets des bouchers parisiens » à 9,99 €, déjà disponible, puis complète avec le pack.</p>
+          </div>
+          <div class="grid" id="grid"></div>
+        </main>
+
+        <section class="pack" id="pack" aria-labelledby="pack-title">
+          <div class="pack-badges">
+            <p class="pack-kicker">Le pack complet</p>
+            <span class="pack-pop">Le plus populaire</span>
+          </div>
+          <h2 id="pack-title">Les 11 ebooks réunis — 29,99 € TTC</h2>
+          <p class="pack-desc">Tu veux tout, d'un coup ? Le pack rassemble <strong>les 11 ebooks ci-dessus</strong>, du choix du morceau chez le boucher jusqu'aux sauces. À l'unité, ils reviennent à 109,89 € — en pack, tu les as tous pour 29,99 €.</p>
+
+          <ol class="pack-list">
+            <li><span><span class="pack-item-num">N° 1</span><span class="pack-item-title">Les 7 secrets des bouchers parisiens</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 2</span><span class="pack-item-title">Les 10 coupes de bœuf à connaître (et comment les cuire)</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 3</span><span class="pack-item-title">Le porc de A à Z : morceaux, cuissons, recettes</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 4</span><span class="pack-item-title">L'agneau et le veau : les morceaux nobles sans se tromper</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 5</span><span class="pack-item-title">La volaille fermière : choisir, découper, cuire</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 6</span><span class="pack-item-title">Les marinades et assaisonnements qui changent tout</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 7</span><span class="pack-item-title">La conservation de la viande : congeler, maturer, ne rien gaspiller</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 8</span><span class="pack-item-title">Le barbecue parfait : viandes, cuissons, timing</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 9</span><span class="pack-item-title">Les abats : les cuisiner comme un chef</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 10</span><span class="pack-item-title">Charcuterie maison : saucisses, pâtés, terrines</span></span><span class="pack-item-price">9,99 €</span></li>
+            <li><span><span class="pack-item-num">N° 11</span><span class="pack-item-title">Les sauces du boucher : 20 sauces pour sublimer tes viandes</span></span><span class="pack-item-price">9,99 €</span></li>
+          </ol>
+
+          <div class="pack-buy">
+            <div class="pack-prices">
+              <span class="pack-old"><s>109,89 €</s> <span class="pack-old-label">— valeur totale (11 × 9,99 €)</span></span>
+              <span class="pack-price">29,99 €<small>Prix pack · TTC · les 11 ebooks</small></span>
+              <span class="pack-save">Tu économises 79,90 €</span>
+            </div>
+            <div class="pack-cta">
+              <a class="btn btn-pack" href="https://buy.stripe.com/8x228qfQSgWY1qC2hi4ZG04" target="_blank" rel="noopener">Acheter le pack</a>
+              <p class="pack-status"><strong>Disponible — paiement en ligne</strong></p>
+            </div>
+          </div>
+
+          <p class="pack-note">En attendant le pack, l'ebook n° 1 « Les 7 secrets des bouchers parisiens » est déjà disponible seul à 9,99 € — bouton Acheter sur sa carte ci-dessus. Après paiement, les ebooks sont envoyés par e-mail au format PDF.</p>
+        </section>
+      </div>
+
+      <footer>
+        <p class="delivery">Après ton paiement, tu reçois ton ebook par e-mail.</p>
+        <p class="foot-contact">Contact : <a href="mailto:sam.cashsystem@gmail.com">sam.cashsystem@gmail.com</a></p>
+        <p class="foot-returns">Ebooks numériques envoyés par e-mail après paiement. Si le fichier ne s'ouvre pas ou si tu as reçu le mauvais ebook, écris à <a href="mailto:sam.cashsystem@gmail.com">sam.cashsystem@gmail.com</a> : on te renvoie le bon fichier ou on te rembourse sous 14 jours.</p>
+        <p class="foot-author">Sam — Le Boucher Privé · Boucher depuis 13 ans</p>
+      </footer>
+    </div>
+
+    <script>
+      var STRIPE_1 = "https://buy.stripe.com/cNieVcbAC3683yK7BC4ZG00";
+      var ebooks = [
+        { n: 1,  titre: "Les 7 secrets des bouchers parisiens", accroche: "Ne paie plus jamais le prix d'un faux-filet pour une semelle.", pages: 12, img: "assets/les-7-secrets-des-bouchers-parisiens-01.jpg", alt: "Couverture de l'ebook Les 7 secrets des bouchers parisiens", lien: STRIPE_1 },
+        { n: 2,  titre: "Les 10 coupes de bœuf à connaître (et comment les cuire)", accroche: "La bonne coupe, la bonne cuisson — et fini la viande dure, sèche et sans goût.", pages: 11, img: "assets/les-10-coupes-de-boeuf-01.jpg", alt: "Couverture de l'ebook Les 10 coupes de bœuf à connaître", lien: "https://buy.stripe.com/4gM00i8oq6ik0mybRS4ZG01" },
+        { n: 3,  titre: "Le porc de A à Z : morceaux, cuissons, recettes", accroche: "Tu achètes du porc. Tu le rates une fois sur deux. Ce livre change ça.", pages: 12, img: "assets/le-porc-de-a-a-z-01.jpg", alt: "Couverture de l'ebook Le porc de A à Z", lien: "https://buy.stripe.com/9B6dR80VY368fhs9JK4ZG05" },
+        { n: 4,  titre: "L'agneau et le veau : les morceaux nobles sans se tromper", accroche: "Un gigot sec à Pâques, une blanquette sans goût : ça ne t'arrivera plus.", pages: 12, img: "assets/l-agneau-et-le-veau-01.jpg", alt: "Couverture de l'ebook L'agneau et le veau", lien: "https://buy.stripe.com/28EcN47kmcGIc5g8FG4ZG03" },
+        { n: 5,  titre: "La volaille fermière : choisir, découper, cuire", accroche: "Ne sers plus jamais un poulet sec à ta famille.", pages: 12, img: "assets/la-volaille-fermiere-01.jpg", alt: "Couverture de l'ebook La volaille fermière", lien: "https://buy.stripe.com/4gM7sKfQS2242uGg884ZG02" },
+        { n: 6,  titre: "Les marinades et assaisonnements qui changent tout", accroche: "Le goût ne se joue pas à la cuisson. Il se prépare la veille.", pages: 12, img: "assets/les-marinades-et-assaisonnements-01.jpg", alt: "Couverture de l'ebook Les marinades et assaisonnements qui changent tout", lien: "https://buy.stripe.com/28EfZg8oq9uw3yK2hi4ZG06" },
+        { n: 7,  titre: "La conservation de la viande : congeler, maturer, ne rien gaspiller", accroche: "Ta viande ne mérite pas la poubelle.", pages: 12, img: "assets/la-conservation-de-la-viande-01.jpg", alt: "Couverture de l'ebook La conservation de la viande", lien: "https://buy.stripe.com/6oU28qcEG6ikg1w6xy4ZG07" },
+        { n: 8,  titre: "Le barbecue parfait : viandes, cuissons, timing", accroche: "Fini la viande sèche, les saucisses brûlées et les invités qui mâchent en silence.", pages: 12, img: "assets/le-barbecue-parfait-01.jpg", alt: "Couverture de l'ebook Le barbecue parfait", lien: "https://buy.stripe.com/8x2cN43469uw9X85tu4ZG08" },
+        { n: 9,  titre: "Les abats : les cuisiner comme un chef", accroche: "Le morceau à 5 € que les grands chefs servent à 25 €.", pages: 12, img: "assets/les-abats-01.jpg", alt: "Couverture de l'ebook Les abats : les cuisiner comme un chef", lien: "https://buy.stripe.com/7sYeVcdIKbCE7P01de4ZG09" },
+        { n: 10, titre: "Charcuterie maison : saucisses, pâtés, terrines", accroche: "Ta charcuterie maison, aussi bonne que celle du boucher — sans matériel pro, sans te rater.", pages: 12, img: "assets/charcuterie-maison-01.jpg", alt: "Couverture de l'ebook Charcuterie maison", lien: "https://buy.stripe.com/7sY7sK7kmayA6KW4pq4ZG0a" },
+        { n: 11, titre: "Les sauces du boucher : 20 sauces pour sublimer tes viandes", accroche: "Ta viande est parfaite. Ta sauce, elle, peut tout changer.", pages: 12, img: "assets/les-sauces-du-boucher-01.jpg", alt: "Couverture de l'ebook Les sauces du boucher", lien: "https://buy.stripe.com/14AbJ0gUWcGI2uGg884ZG0b" }
+      ];
+
+      function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text != null) node.textContent = text;
+        return node;
+      }
+
+      var grid = document.getElementById("grid");
+      ebooks.forEach(function (b) {
+        var card = el("article", "card");
+
+        var figure = el("figure");
+        figure.appendChild(el("span", "card-num-chip", "N° " + b.n));
+        var img = document.createElement("img");
+        img.src = b.img;
+        img.alt = b.alt;
+        img.loading = "eager";
+        figure.appendChild(img);
+        card.appendChild(figure);
+
+        var body = el("div", "card-body");
+        var h = el("h2", null, b.titre);
+        body.appendChild(h);
+
+        body.appendChild(el("p", "accroche", "« " + b.accroche + " »"));
+        body.appendChild(el("p", "meta", b.pages + " pages · Format PDF · Sam — Le Boucher Privé"));
+
+        var row = el("div", "buy-row");
+        var price = el("div", "price", "9,99 € TTC");
+        var small = el("small", null, "Prix unique · TTC");
+        price.appendChild(small);
+        row.appendChild(price);
+
+        if (b.lien) {
+          var a = el("a", "btn", "Acheter");
+          a.href = b.lien;
+          a.target = "_blank";
+          a.rel = "noopener";
+          row.appendChild(a);
+        } else {
+          var btn = el("button", "btn btn-soon", "Acheter");
+          btn.type = "button";
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+          row.appendChild(btn);
+        }
+        body.appendChild(row);
+
+        body.appendChild(el("p", "status" + (b.lien ? " ok" : ""), b.lien ? "Disponible — paiement en ligne" : "Bientôt disponible"));
+
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      /* Barre d'achat fixe : apparaît après le hero (pattern Gumroad) */
+      var stickyBar = document.getElementById("stickyBar");
+      var stickyLink = stickyBar.querySelector("a");
+      var ticking = false;
+      function updateSticky() {
+        ticking = false;
+        var show = window.scrollY > 320;
+        stickyBar.classList.toggle("show", show);
+        stickyBar.setAttribute("aria-hidden", show ? "false" : "true");
+        stickyLink.tabIndex = show ? 0 : -1;
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) { ticking = true; window.requestAnimationFrame(updateSticky); }
+      }, { passive: true });
+      updateSticky();
+    </script>
+  </body>
+</html>
