@@ -334,6 +334,32 @@
         .sticky-price{margin-left:0}
         .sticky-inner{padding:7px 14px;justify-content:space-between}
       }
+      /* ---------- Bandeau consentement cookies ---------- */
+      .cookie-banner{
+        position:fixed;left:0;right:0;bottom:0;z-index:80;
+        background:var(--cream-card);color:var(--ink);
+        border-top:2px solid var(--terra);
+        box-shadow:0 -10px 28px rgba(84,58,38,.16);
+        padding:12px 20px;padding-bottom:max(env(safe-area-inset-bottom, 0px), 12px);
+      }
+      .cookie-banner[hidden]{display:none}
+      .cookie-inner{
+        max-width:1240px;margin:0 auto;
+        display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;
+      }
+      .cookie-text{margin:0;font-size:.86rem;line-height:1.45;color:var(--ink-soft);flex:1 1 320px;min-width:0}
+      .cookie-text strong{color:var(--ink)}
+      .cookie-actions{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+      .btn-cookie-refuse{
+        background:transparent;color:var(--terra-deep);
+        border:1.5px solid var(--terra-deep);box-shadow:none;
+      }
+      .btn-cookie-refuse:hover{background:var(--cream-soft);color:var(--terra-deeper);box-shadow:none}
+      @media (max-width:560px){
+        .cookie-banner{padding:12px 14px;padding-bottom:max(env(safe-area-inset-bottom, 0px), 12px)}
+        .cookie-actions{margin-left:0;width:100%}
+        .cookie-actions .btn{flex:1}
+      }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
         .btn,.card,.sticky-bar{transition:none}
@@ -443,7 +469,52 @@
       </footer>
     </div>
 
+    <div class="cookie-banner" id="cookieBanner" role="dialog" aria-live="polite" aria-label="Consentement aux cookies" hidden>
+      <div class="cookie-inner">
+        <p class="cookie-text"><strong>Des cookies, seulement si tu es d'accord.</strong> Ils servent à mesurer les visites et les achats sur cette page (pixel Meta). Sans ton accord, aucun traqueur ne se charge.</p>
+        <div class="cookie-actions">
+          <button type="button" class="btn btn-cookie-refuse" id="cookieRefuse">Refuser</button>
+          <button type="button" class="btn" id="cookieAccept">Accepter</button>
+        </div>
+      </div>
+    </div>
+
     <script>
+      /* ---------- Pixel Meta — chargé uniquement après consentement ---------- */
+      var BP_CONSENT_KEY = "bp-cookie-consent";
+      var BP_PIXEL_ID = "4539794262999479";
+      var bpPixelLoaded = false;
+      function bpGetConsent() {
+        try { return window.localStorage.getItem(BP_CONSENT_KEY); } catch (e) { return null; }
+      }
+      function bpSetConsent(value) {
+        try { window.localStorage.setItem(BP_CONSENT_KEY, value); } catch (e) {}
+      }
+      function bpLoadMetaPixel() {
+        if (bpPixelLoaded) return;
+        bpPixelLoaded = true;
+        !function(f,b,e,v,n,t,s){
+          if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)
+        }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        window.fbq('init', BP_PIXEL_ID);
+        window.fbq('track', 'PageView');
+      }
+      function bpTrackInitiateCheckout(title, value) {
+        if (typeof window.fbq === "function") {
+          window.fbq('track', 'InitiateCheckout', {
+            content_name: title,
+            content_type: 'product',
+            value: value,
+            currency: 'EUR'
+          });
+        }
+      }
+
       var STRIPE_1 = "https://buy.stripe.com/cNieVcbAC3683yK7BC4ZG00";
       var ebooks = [
         { n: 1,  titre: "Les 7 secrets des bouchers parisiens", accroche: "Ne paie plus jamais le prix d'un faux-filet pour une semelle.", pages: 12, img: "assets/les-7-secrets-des-bouchers-parisiens-01.jpg", alt: "Couverture de l'ebook Les 7 secrets des bouchers parisiens", lien: STRIPE_1 },
@@ -497,6 +568,10 @@
           a.href = b.lien;
           a.target = "_blank";
           a.rel = "noopener";
+          (function (titre) {
+            a.addEventListener("click", function () { bpTrackInitiateCheckout(titre, 9.99); });
+          })(b.titre);
+          a.setAttribute("data-checkout-title", b.titre);
           row.appendChild(a);
         } else {
           var btn = el("button", "btn btn-soon", "Acheter");
@@ -528,6 +603,41 @@
         if (!ticking) { ticking = true; window.requestAnimationFrame(updateSticky); }
       }, { passive: true });
       updateSticky();
+
+      /* InitiateCheckout — boutons d'achat du pack (section pack + barre fixe) */
+      var BP_PACK_TITLE = "Les 11 ebooks réunis — Le pack complet";
+      var bpPackLinks = document.querySelectorAll('a[href="https://buy.stripe.com/8x228qfQSgWY1qC2hi4ZG04"]');
+      bpPackLinks.forEach(function (link) {
+        link.setAttribute("data-checkout-title", BP_PACK_TITLE);
+        link.addEventListener("click", function () { bpTrackInitiateCheckout(BP_PACK_TITLE, 29.99); });
+      });
+
+      /* Bandeau de consentement : affiché seulement sans choix mémorisé */
+      var cookieBanner = document.getElementById("cookieBanner");
+      var cookieAccept = document.getElementById("cookieAccept");
+      var cookieRefuse = document.getElementById("cookieRefuse");
+      var bpConsent = bpGetConsent();
+      if (bpConsent === "accepted") {
+        bpLoadMetaPixel();
+        if (cookieBanner) cookieBanner.hidden = true;
+      } else if (bpConsent === "refused") {
+        if (cookieBanner) cookieBanner.hidden = true;
+      } else {
+        if (cookieBanner) cookieBanner.hidden = false;
+      }
+      if (cookieAccept) {
+        cookieAccept.addEventListener("click", function () {
+          bpSetConsent("accepted");
+          if (cookieBanner) cookieBanner.hidden = true;
+          bpLoadMetaPixel();
+        });
+      }
+      if (cookieRefuse) {
+        cookieRefuse.addEventListener("click", function () {
+          bpSetConsent("refused");
+          if (cookieBanner) cookieBanner.hidden = true;
+        });
+      }
     </script>
   </body>
 </html>
