@@ -287,6 +287,92 @@
       .pack-status strong{color:var(--ink)}
       .pack-note{margin:10px 0 0;font-size:.76rem;color:var(--ink-soft);line-height:1.45}
 
+      /* ---------- Affiches de découpe ---------- */
+      .posters{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-soft)}
+      .poster-grid{display:grid;gap:12px;grid-template-columns:repeat(4, 1fr)}
+      .poster-card{
+        background:var(--cream-card);color:var(--ink);
+        border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+        box-shadow:var(--shadow-card);
+        display:flex;flex-direction:column;
+        transition:box-shadow .2s ease, transform .2s ease;
+      }
+      .poster-card:hover{
+        box-shadow:0 3px 8px rgba(84,58,38,.08), 0 14px 30px rgba(84,58,38,.14);
+        transform:translateY(-2px);
+      }
+      .poster-figure{margin:0;position:relative;background:var(--cream-soft)}
+      .poster-figure img{
+        display:block;width:100%;
+        aspect-ratio:900/1272;object-fit:cover;object-position:top center;
+      }
+      .poster-chip{
+        position:absolute;top:8px;left:8px;z-index:2;
+        background:var(--terra-deep);color:#fff;
+        font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+        border-radius:999px;padding:3px 9px;
+      }
+      .poster-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+      .poster-body h3{
+        font-family:"Playfair Display", Georgia, serif;font-weight:700;
+        font-size:.98rem;line-height:1.25;margin:0;color:var(--ink);
+      }
+      .poster-desc{color:var(--ink-soft);line-height:1.4;margin:0;font-size:.8rem}
+      .poster-meta{font-size:.7rem;color:var(--ink-soft);margin:2px 0 0}
+      .poster-pack{margin-top:14px}
+      .soon-row{margin-top:16px}
+      .soon-title{
+        font-family:"Playfair Display", Georgia, serif;font-weight:700;
+        font-size:.98rem;color:var(--terra-deep);margin:0 0 8px;
+      }
+      .soon-list{
+        list-style:none;margin:0;padding:0;
+        display:grid;grid-template-columns:repeat(4, 1fr);gap:10px;
+      }
+      .soon-list li{
+        background:var(--cream-card);border:1px dashed var(--line);border-radius:12px;
+        padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+        font-size:.88rem;
+      }
+      .soon-list strong{font-weight:700}
+      .soon-tag{
+        font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+        color:var(--terra-deep);background:var(--cream-soft);
+        border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap;
+      }
+      .poster-variant{
+        margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;
+        display:flex;gap:10px;align-items:flex-start;
+      }
+      .poster-variant img{
+        display:block;width:54px;flex:0 0 auto;
+        aspect-ratio:900/1272;object-fit:cover;object-position:top center;
+        border-radius:3px;box-shadow:var(--shadow-cover);
+      }
+      .poster-variant-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+      .poster-variant-tag{
+        font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+        color:var(--terra-deep);margin:0;
+      }
+      .poster-variant h4{
+        font-family:"Playfair Display", Georgia, serif;font-weight:700;
+        font-size:.88rem;line-height:1.25;margin:0;color:var(--ink);
+      }
+      .poster-variant .poster-desc{font-size:.76rem}
+      @media (max-width:1100px){
+        .poster-grid{grid-template-columns:repeat(2, 1fr)}
+      }
+      @media (max-width:900px){
+        .poster-grid{grid-template-columns:repeat(2, 1fr)}
+      }
+      @media (max-width:560px){
+        .poster-grid{grid-template-columns:1fr}
+        .soon-list{grid-template-columns:repeat(2, 1fr)}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .poster-card{transition:none}
+      }
+
       /* ---------- Footer ---------- */
       footer{padding:14px 0 22px;text-align:center}
       .delivery{
@@ -459,6 +545,54 @@
 
           <p class="pack-note">En attendant le pack, l'ebook n° 1 « Les 7 secrets des bouchers parisiens » est déjà disponible seul à 9,99 € — bouton Acheter sur sa carte ci-dessus. Après paiement, les ebooks sont envoyés par e-mail au format PDF.</p>
         </section>
+
+        <section class="posters" id="affiches" aria-labelledby="affiches-title">
+          <div class="section-head">
+            <h2 class="section-title" id="affiches-title">Affiches de découpe — par un boucher</h2>
+            <p class="section-sub">Les schémas de découpe française, dessinés et validés par un boucher français — 13 ans de métier. À télécharger et imprimer en A3 ou A4 (300 DPI), pour ta cuisine ou ton atelier. Les aperçus ci-dessous sont filigranés ; le fichier que tu reçois est propre, sans filigrane.</p>
+          </div>
+
+          <div class="poster-grid" id="posterGrid"></div>
+
+          <section class="pack poster-pack" aria-labelledby="poster-pack-title">
+            <div class="pack-badges">
+              <p class="pack-kicker">Le pack affiches</p>
+            </div>
+            <h2 id="poster-pack-title">Le pack complet des affiches bœuf — 19,99 € TTC</h2>
+            <p class="pack-desc">Les <strong>4 modèles d'affiches bœuf</strong> ci-dessus réunis (Moderne, Ardoise vintage, Atelier, Noms sur la bête), <strong>plus la variante du Moderne avec les prix</strong>. À l'unité, elles reviennent à 40,95 € — en pack, 19,99 €.</p>
+
+            <ol class="pack-list">
+              <li><span><span class="pack-item-title">Affiche Bœuf — Modèle Moderne</span></span><span class="pack-item-price">6,99 €</span></li>
+              <li><span><span class="pack-item-title">Variante du Moderne — Avec les prix indicatifs</span></span><span class="pack-item-price">6,99 €</span></li>
+              <li><span><span class="pack-item-title">Affiche Bœuf — Ardoise vintage</span></span><span class="pack-item-price">6,99 €</span></li>
+              <li><span><span class="pack-item-title">Affiche Bœuf — Noms sur la bête</span></span><span class="pack-item-price">6,99 €</span></li>
+              <li><span><span class="pack-item-title">Affiche Bœuf — Version Atelier</span></span><span class="pack-item-price">12,99 €</span></li>
+            </ol>
+
+            <div class="pack-buy">
+              <div class="pack-prices">
+                <span class="pack-old"><s>40,95 €</s> <span class="pack-old-label">— valeur des 4 modèles et de la variante à l'unité</span></span>
+                <span class="pack-price">19,99 €<small>Prix pack · TTC · les 4 modèles + la variante prix</small></span>
+                <span class="pack-save">Tu économises 20,96 €</span>
+              </div>
+              <div class="pack-cta" id="posterPackCta">
+                <p class="pack-status"><strong>Bientôt disponible</strong></p>
+              </div>
+            </div>
+
+            <p class="pack-note">Après paiement, les affiches sont envoyées par e-mail au format PDF, prêtes à imprimer en A3 ou A4 (300 DPI), sans filigrane.</p>
+          </section>
+
+          <div class="soon-row">
+            <p class="soon-title">Et bientôt, les autres espèces</p>
+            <ul class="soon-list">
+              <li><strong>Porc</strong><span class="soon-tag">Bientôt</span></li>
+              <li><strong>Agneau</strong><span class="soon-tag">Bientôt</span></li>
+              <li><strong>Veau</strong><span class="soon-tag">Bientôt</span></li>
+              <li><strong>Volaille</strong><span class="soon-tag">Bientôt</span></li>
+            </ul>
+          </div>
+        </section>
       </div>
 
       <footer>
@@ -587,6 +721,136 @@
         card.appendChild(body);
         grid.appendChild(card);
       });
+
+      /* ============================================================
+         AFFICHES DE DÉCOUPE — LIENS DE PAIEMENT (à compléter)
+         ------------------------------------------------------------
+         Les liens de paiement des affiches n'existent pas encore.
+         Quand ils seront créés (Stripe ou Payhip), colle l'URL
+         entre les guillemets du produit concerné ci-dessous :
+         le bouton « Acheter » s'activera tout seul sur la carte
+         correspondante. Tant que le champ reste vide (""),
+         le bouton reste désactivé et affiche « Bientôt disponible ».
+         ============================================================ */
+      var POSTER_LINKS = {
+        moderne: "https://payhip.com/b/sqbrv", // Affiche Bœuf — Modèle Moderne (6,99 €)
+        ardoise: "https://payhip.com/b/6Dr5e", // Affiche Bœuf — Ardoise vintage (6,99 €)
+        noms:    "https://payhip.com/b/2kyKp", // Affiche Bœuf — Noms des morceaux sur la bête (6,99 €)
+        prix:    "https://payhip.com/b/AUP4v", // Variante du Modèle Moderne — avec prix indicatifs (6,99 €)
+        atelier: "https://payhip.com/b/UL5WS", // Affiche Bœuf — Version Atelier grand format (12,99 €)
+        pack:    "https://payhip.com/b/61p78"  // Pack Complet des affiches bœuf (19,99 €)
+      };
+
+      var posters = [
+        { key: "moderne", titre: "Affiche Bœuf — Modèle Moderne", desc: "Le schéma clair et pédagogique : 23 morceaux numérotés, leur usage en légende. Celui qu'on lit d'un coup d'œil.", prix: 6.99, img: "assets/affiche-boeuf-moderne.jpg", alt: "Aperçu filigrané de l'affiche de découpe du bœuf, modèle Moderne",
+          variante: { key: "prix", titre: "Avec les prix indicatifs", desc: "La variante du Moderne : chaque morceau avec sa fourchette de prix au kilo, constatée en France en boucheries traditionnelles et halal (décembre 2026). Pour savoir quoi demander — et à quel prix.", prix: 6.99, img: "assets/affiche-boeuf-prix.jpg", alt: "Aperçu filigrané de la variante du modèle Moderne, avec les prix indicatifs des morceaux" } },
+        { key: "ardoise", titre: "Affiche Bœuf — Ardoise vintage", desc: "Le même schéma en gravure blanche sur fond ardoise : l'affiche déco qui fait son effet, dans une cuisine comme dans une boucherie.", prix: 6.99, img: "assets/affiche-boeuf-ardoise.jpg", alt: "Aperçu filigrané de l'affiche de découpe du bœuf, modèle Ardoise vintage" },
+        { key: "noms", titre: "Affiche Bœuf — Noms sur la bête", desc: "Les noms des 23 morceaux écrits directement sur la bête, à côté de chaque numéro : on apprend sans aller-retour avec la légende.", prix: 6.99, img: "assets/affiche-boeuf-noms.jpg", alt: "Aperçu filigrané de l'affiche de découpe du bœuf avec les noms des morceaux sur la bête" },
+        { key: "atelier", titre: "Affiche Bœuf — Version Atelier", desc: "Le grand format pensé pour l'atelier et le labo : lisible à distance, fait pour rester sous les yeux pendant la découpe.", prix: 12.99, img: "assets/affiche-boeuf-atelier.jpg", alt: "Aperçu filigrané de l'affiche de découpe du bœuf, version Atelier grand format" }
+      ];
+
+      function bpFormatPrice(value) {
+        return value.toFixed(2).replace(".", ",") + " € TTC";
+      }
+
+      function bpPosterBuyRow(titre, prix, lien) {
+        var row = el("div", "buy-row");
+        var price = el("div", "price", bpFormatPrice(prix));
+        var small = el("small", null, "Prix unique · TTC");
+        price.appendChild(small);
+        row.appendChild(price);
+
+        if (lien) {
+          var a = el("a", "btn", "Acheter");
+          a.href = lien;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.addEventListener("click", function () { bpTrackInitiateCheckout(titre, prix); });
+          a.setAttribute("data-checkout-title", titre);
+          row.appendChild(a);
+        } else {
+          var btn = el("button", "btn btn-soon", "Bientôt disponible");
+          btn.type = "button";
+          btn.disabled = true;
+          btn.setAttribute("aria-disabled", "true");
+          row.appendChild(btn);
+        }
+        return row;
+      }
+
+      var posterGrid = document.getElementById("posterGrid");
+      if (posterGrid) {
+        posters.forEach(function (p) {
+          var lien = POSTER_LINKS[p.key] || "";
+          var card = el("article", "poster-card");
+
+          var figure = el("figure", "poster-figure");
+          figure.appendChild(el("span", "poster-chip", "Bœuf"));
+          var img = document.createElement("img");
+          img.src = p.img;
+          img.alt = p.alt;
+          img.loading = "lazy";
+          figure.appendChild(img);
+          card.appendChild(figure);
+
+          var body = el("div", "poster-body");
+          body.appendChild(el("h3", null, p.titre));
+          body.appendChild(el("p", "poster-desc", p.desc));
+          body.appendChild(el("p", "poster-meta", "Aperçu filigrané · Fichier PDF A3/A4 · 300 DPI"));
+
+          body.appendChild(bpPosterBuyRow(p.titre, p.prix, lien));
+
+          body.appendChild(el("p", "status" + (lien ? " ok" : ""), lien ? "Disponible — paiement en ligne" : "Bientôt disponible"));
+
+          /* Variante éventuelle du modèle (ex. Moderne avec les prix) :
+             présentée dans la carte du modèle, pas comme un modèle séparé. */
+          if (p.variante) {
+            var v = p.variante;
+            var vLien = POSTER_LINKS[v.key] || "";
+            var vBlock = el("div", "poster-variant");
+            var vImg = document.createElement("img");
+            vImg.src = v.img;
+            vImg.alt = v.alt;
+            vImg.loading = "lazy";
+            vBlock.appendChild(vImg);
+            var vBody = el("div", "poster-variant-body");
+            vBody.appendChild(el("p", "poster-variant-tag", "Variante du Moderne"));
+            vBody.appendChild(el("h4", null, v.titre));
+            vBody.appendChild(el("p", "poster-desc", v.desc));
+            vBody.appendChild(bpPosterBuyRow(p.titre + " — " + v.titre, v.prix, vLien));
+            vBody.appendChild(el("p", "status" + (vLien ? " ok" : ""), vLien ? "Disponible — paiement en ligne" : "Bientôt disponible"));
+            vBlock.appendChild(vBody);
+            body.appendChild(vBlock);
+          }
+
+          card.appendChild(body);
+          posterGrid.appendChild(card);
+        });
+      }
+
+      /* Bouton du pack affiches : activé dès que POSTER_LINKS.pack est rempli */
+      var posterPackCta = document.getElementById("posterPackCta");
+      if (posterPackCta) {
+        var BP_POSTER_PACK_TITLE = "Le pack complet des affiches bœuf";
+        var packLien = POSTER_LINKS.pack || "";
+        if (packLien) {
+          var packLink = el("a", "btn btn-pack", "Acheter le pack d'affiches");
+          packLink.href = packLien;
+          packLink.target = "_blank";
+          packLink.rel = "noopener";
+          packLink.setAttribute("data-checkout-title", BP_POSTER_PACK_TITLE);
+          packLink.addEventListener("click", function () { bpTrackInitiateCheckout(BP_POSTER_PACK_TITLE, 19.99); });
+          posterPackCta.insertBefore(packLink, posterPackCta.firstChild);
+          var packStatus = posterPackCta.querySelector(".pack-status");
+          if (packStatus) packStatus.innerHTML = "<strong>Disponible — paiement en ligne</strong>";
+        } else {
+          var packBtn = el("button", "btn btn-pack btn-soon", "Bientôt disponible");
+          packBtn.type = "button";
+          packBtn.disabled = true;
+          packBtn.setAttribute("aria-disabled", "true");
+          posterPackCta.insertBefore(packBtn, posterPackCta.firstChild);
+        }
+      }
 
       /* Barre d'achat fixe : apparaît après le hero (pattern Gumroad) */
       var stickyBar = document.getElementById("stickyBar");
