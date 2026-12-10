@@ -179,7 +179,7 @@
         background:linear-gradient(170deg,#26100b,#1a0a07);color:var(--ink);
         border:1px solid var(--line);border-radius:14px;overflow:hidden;
         box-shadow:var(--shadow-card);
-        display:flex;flex-direction:row;gap:0;
+        display:flex;flex-direction:column;gap:0;
         transition:box-shadow .2s ease, transform .2s ease;
       }
       .card:hover{
@@ -187,21 +187,21 @@
         transform:translateY(-2px);
       }
       .card figure{
-        margin:0;padding:8px 0 8px 8px;position:relative;flex:0 0 auto;
-        display:flex;align-items:flex-start;
+        margin:0;padding:0;position:relative;flex:0 0 auto;
+        display:block;
       }
       .card figure img{
-        display:block;width:50px;
+        display:block;width:100%;
         aspect-ratio:909/1287;object-fit:cover;object-position:top center;
-        border-radius:3px;box-shadow:var(--shadow-cover);
+        border-radius:0;box-shadow:none;
       }
       .card-num-chip{
-        position:absolute;top:5px;left:5px;z-index:2;
+        position:absolute;top:10px;left:10px;z-index:2;
         background:linear-gradient(150deg,#7e1b12,#460808);color:#f7ecd4;
-        font-size:.54rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-        border-radius:999px;padding:2px 6px;
+        font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+        border-radius:999px;padding:3px 8px;
       }
-      .card-body{padding:8px 10px 8px 8px;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+      .card-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
       .card h2{
         font-family:"Playfair Display", Georgia, serif;font-weight:700;
         font-size:.84rem;line-height:1.2;margin:0;color:var(--ink);
@@ -407,9 +407,9 @@
         .intro{display:none}
         .hero-facts{display:none}
         .card{flex-direction:column}
-        .card figure{padding:8px 10px 0;justify-content:center}
-        .card figure img{width:60px}
-        .card-body{padding:8px 10px 10px}
+        .card figure{padding:0}
+        .card figure img{width:100%}
+        .card-body{padding:10px 12px 12px}
         .buy-row{flex-wrap:wrap}
         .buy-row .btn{flex:1}
         .pack-list{grid-template-columns:1fr}
