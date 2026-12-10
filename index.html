@@ -13,35 +13,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --terra:#a2765a;
-        --terra-deep:#7c5a41;
-        --terra-deeper:#5f4230;
-        --cream:#fbf7f0;
-        --cream-soft:#f3e9da;
-        --cream-card:#fffdf9;
-        --ink:#2e2016;
-        --ink-soft:#6d5747;
-        --line:rgba(162,118,90,.30);
-        --line-soft:rgba(162,118,90,.18);
-        --green:#3d6b1f;
-        --shadow-cover:0 8px 16px rgba(84,58,38,.26), 0 2px 6px rgba(84,58,38,.16);
-        --shadow-card:0 1px 4px rgba(84,58,38,.06), 0 8px 20px rgba(84,58,38,.08);
+        --terra:#c9a24b;
+        --terra-deep:#dcbc6a;
+        --terra-deeper:#eed9a0;
+        --cream:#150807;
+        --cream-soft:#2c130d;
+        --cream-card:#200d09;
+        --ink:#f4ead3;
+        --ink-soft:#cdb096;
+        --line:rgba(201,162,75,.50);
+        --line-soft:rgba(201,162,75,.24);
+        --green:#7fb35a;
+        --shadow-cover:0 10px 22px rgba(0,0,0,.55), 0 3px 8px rgba(0,0,0,.45);
+        --shadow-card:0 2px 6px rgba(0,0,0,.35), 0 12px 28px rgba(0,0,0,.42);
       }
       @media (prefers-color-scheme: dark){
         :root{
-          --terra:#a2765a;
-          --terra-deep:#7c5a41;
-          --terra-deeper:#5f4230;
-          --cream:#fbf7f0;
-          --cream-soft:#f3e9da;
-          --cream-card:#fffdf9;
-          --ink:#2e2016;
-          --ink-soft:#6d5747;
-          --line:rgba(162,118,90,.30);
-          --line-soft:rgba(162,118,90,.18);
-          --green:#3d6b1f;
-          --shadow-cover:0 8px 16px rgba(84,58,38,.26), 0 2px 6px rgba(84,58,38,.16);
-          --shadow-card:0 1px 4px rgba(84,58,38,.06), 0 8px 20px rgba(84,58,38,.08);
+          --terra:#c9a24b;
+          --terra-deep:#dcbc6a;
+          --terra-deeper:#eed9a0;
+          --cream:#150807;
+          --cream-soft:#2c130d;
+          --cream-card:#200d09;
+          --ink:#f4ead3;
+          --ink-soft:#cdb096;
+          --line:rgba(201,162,75,.50);
+          --line-soft:rgba(201,162,75,.24);
+          --green:#7fb35a;
+          --shadow-cover:0 10px 22px rgba(0,0,0,.55), 0 3px 8px rgba(0,0,0,.45);
+          --shadow-card:0 2px 6px rgba(0,0,0,.35), 0 12px 28px rgba(0,0,0,.42);
         }
       }
       *{box-sizing:border-box}
@@ -49,7 +49,8 @@
       body{
         margin:0;
         font-family:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-        background:var(--cream);
+        background:linear-gradient(168deg,#060303 0%,#150505 32%,#2e0808 58%,#200606 80%,#0a0304 100%);
+        background-attachment:fixed;
         color:var(--ink);
         -webkit-font-smoothing:antialiased;
       }
@@ -58,9 +59,9 @@
       /* ---------- Sticky buy bar (apparaît au scroll) ---------- */
       .sticky-bar{
         position:fixed;top:0;left:0;right:0;z-index:50;
-        background:rgba(251,247,240,.96);
+        background:rgba(18,7,6,.96);
         border-bottom:1px solid var(--line);
-        box-shadow:0 8px 24px rgba(84,58,38,.10);
+        box-shadow:0 8px 24px rgba(0,0,0,.10);
         transform:translateY(-110%);
         transition:transform .25s ease;
       }
@@ -82,12 +83,12 @@
         display:inline-flex;align-items:center;justify-content:center;gap:8px;
         min-height:40px;padding:8px 18px;border-radius:999px;border:0;cursor:pointer;
         font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;
-        background:var(--terra-deep);color:#fff;
-        box-shadow:0 6px 14px rgba(124,90,65,.28);
+        background:linear-gradient(150deg,#7e1b12,#460808);color:#f7ecd4;
+        box-shadow:0 6px 14px rgba(0,0,0,.28);
         transition:background .15s ease, transform .15s ease, box-shadow .15s ease;
         white-space:nowrap;
       }
-      .btn:hover{background:var(--terra-deeper);box-shadow:0 8px 18px rgba(95,66,48,.32)}
+      .btn:hover{background:linear-gradient(150deg,#96251a,#570b0b);box-shadow:0 10px 22px rgba(0,0,0,.5)}
       .btn:active{transform:scale(.98)}
       .btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
       .btn-small{min-height:38px;padding:7px 18px;font-size:.92rem}
@@ -146,12 +147,12 @@
       .hero-covers .cov-mid-r{transform:translate(-12%, -50%) rotate(5.5deg);z-index:2}
       .hero-covers .cov-front{
         transform:translate(-50%, -50%) rotate(0deg);z-index:3;width:72px;
-        box-shadow:0 14px 26px rgba(84,58,38,.32), 0 4px 10px rgba(84,58,38,.18);
+        box-shadow:0 14px 26px rgba(0,0,0,.32), 0 4px 10px rgba(0,0,0,.18);
       }
       .hero-badge{
         position:absolute;z-index:4;right:0;bottom:0;
-        background:var(--terra-deep);color:#fff;border-radius:10px;
-        padding:5px 10px;box-shadow:0 10px 20px rgba(95,66,48,.32);
+        background:linear-gradient(150deg,#7e1b12,#460808);color:#f7ecd4;border-radius:10px;
+        padding:5px 10px;box-shadow:0 10px 20px rgba(0,0,0,.32);
         text-align:left;line-height:1.2;
       }
       .hero-badge .hb-price{
@@ -175,14 +176,14 @@
         grid-template-columns:repeat(4, 1fr);
       }
       .card{
-        background:var(--cream-card);color:var(--ink);
-        border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+        background:linear-gradient(170deg,#26100b,#1a0a07);color:var(--ink);
+        border:1px solid var(--line);border-radius:14px;overflow:hidden;
         box-shadow:var(--shadow-card);
         display:flex;flex-direction:row;gap:0;
         transition:box-shadow .2s ease, transform .2s ease;
       }
       .card:hover{
-        box-shadow:0 3px 8px rgba(84,58,38,.08), 0 14px 30px rgba(84,58,38,.14);
+        box-shadow:0 3px 8px rgba(0,0,0,.08), 0 14px 30px rgba(0,0,0,.14);
         transform:translateY(-2px);
       }
       .card figure{
@@ -196,7 +197,7 @@
       }
       .card-num-chip{
         position:absolute;top:5px;left:5px;z-index:2;
-        background:var(--terra-deep);color:#fff;
+        background:linear-gradient(150deg,#7e1b12,#460808);color:#f7ecd4;
         font-size:.54rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
         border-radius:999px;padding:2px 6px;
       }
@@ -219,9 +220,9 @@
       .price small{display:block;font-family:"Source Sans 3",sans-serif;font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-top:2px}
       .buy-row .btn{min-height:30px;padding:5px 12px;font-size:.8rem}
       .btn-soon{
-        background:#ece1cd;color:#93765c;cursor:not-allowed;box-shadow:none;
+        background:#38231a;color:#9a7f63;cursor:not-allowed;box-shadow:none;
       }
-      .btn-soon:hover{background:#ece1cd;box-shadow:none}
+      .btn-soon:hover{background:#38231a;box-shadow:none}
       .status{font-size:.66rem;margin:0;color:var(--ink-soft)}
       .status.ok{color:var(--green);font-weight:700}
 
@@ -229,7 +230,7 @@
       .pack{
         background:var(--cream-card);color:var(--ink);
         border:2px solid var(--terra);border-radius:18px;
-        box-shadow:0 16px 36px rgba(84,58,38,.14);
+        box-shadow:0 16px 36px rgba(0,0,0,.14);
         padding:14px 16px 12px;margin-top:16px;
       }
       .pack-badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
@@ -291,14 +292,14 @@
       .posters{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-soft)}
       .poster-grid{display:grid;gap:12px;grid-template-columns:repeat(4, 1fr)}
       .poster-card{
-        background:var(--cream-card);color:var(--ink);
-        border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;
+        background:linear-gradient(170deg,#26100b,#1a0a07);color:var(--ink);
+        border:1px solid var(--line);border-radius:14px;overflow:hidden;
         box-shadow:var(--shadow-card);
         display:flex;flex-direction:column;
         transition:box-shadow .2s ease, transform .2s ease;
       }
       .poster-card:hover{
-        box-shadow:0 3px 8px rgba(84,58,38,.08), 0 14px 30px rgba(84,58,38,.14);
+        box-shadow:0 3px 8px rgba(0,0,0,.08), 0 14px 30px rgba(0,0,0,.14);
         transform:translateY(-2px);
       }
       .poster-figure{margin:0;position:relative;background:var(--cream-soft)}
@@ -308,7 +309,7 @@
       }
       .poster-chip{
         position:absolute;top:8px;left:8px;z-index:2;
-        background:var(--terra-deep);color:#fff;
+        background:linear-gradient(150deg,#7e1b12,#460808);color:#f7ecd4;
         font-size:.6rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
         border-radius:999px;padding:3px 9px;
       }
@@ -425,7 +426,7 @@
         position:fixed;left:0;right:0;bottom:0;z-index:80;
         background:var(--cream-card);color:var(--ink);
         border-top:2px solid var(--terra);
-        box-shadow:0 -10px 28px rgba(84,58,38,.16);
+        box-shadow:0 -10px 28px rgba(0,0,0,.16);
         padding:12px 20px;padding-bottom:max(env(safe-area-inset-bottom, 0px), 12px);
       }
       .cookie-banner[hidden]{display:none}
@@ -692,7 +693,8 @@
         body.appendChild(el("p", "meta", b.pages + " pages · Format PDF · Sam — Le Boucher Privé"));
 
         var row = el("div", "buy-row");
-        var price = el("div", "price", "9,99 € TTC");
+        var prix = (typeof b.prix === "number") ? b.prix : 9.99;
+        var price = el("div", "price", bpFormatPrice(prix));
         var small = el("small", null, "Prix unique · TTC");
         price.appendChild(small);
         row.appendChild(price);
@@ -702,9 +704,9 @@
           a.href = b.lien;
           a.target = "_blank";
           a.rel = "noopener";
-          (function (titre) {
-            a.addEventListener("click", function () { bpTrackInitiateCheckout(titre, 9.99); });
-          })(b.titre);
+          (function (titre, prix) {
+            a.addEventListener("click", function () { bpTrackInitiateCheckout(titre, prix); });
+          })(b.titre, prix);
           a.setAttribute("data-checkout-title", b.titre);
           row.appendChild(a);
         } else {
