@@ -451,6 +451,59 @@
         html{scroll-behavior:auto}
         .btn,.card,.sticky-bar{transition:none}
       }
+      /* Visionneuse photos des ebooks */
+      .card{cursor:pointer}
+      .card-view-chip{
+        position:absolute;bottom:10px;right:10px;z-index:2;
+        background:linear-gradient(150deg,#dcbc6a,#c9a24b);color:#2e0808;
+        font-size:.62rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+        border-radius:999px;padding:3px 8px;box-shadow:0 2px 8px rgba(0,0,0,.45);
+      }
+      .viewer{
+        position:fixed;inset:0;z-index:1000;
+        background:rgba(12,5,3,.94);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;
+        gap:12px;padding:20px 16px;
+      }
+      .viewer[hidden]{display:none}
+      .viewer-title{
+        font-family:"Playfair Display", Georgia, serif;font-weight:700;
+        font-size:1.05rem;color:#f4ead3;text-align:center;margin:0 56px;
+      }
+      .viewer-stage{
+        display:flex;align-items:center;justify-content:center;gap:10px;
+        width:100%;flex:1;min-height:0;
+      }
+      .viewer-img{
+        max-height:80vh;max-width:min(88vw,560px);width:auto;height:auto;
+        border-radius:6px;box-shadow:0 18px 50px rgba(0,0,0,.6);
+        border:1px solid rgba(201,162,75,.35);
+      }
+      .viewer-nav{
+        flex:0 0 auto;width:44px;height:44px;border-radius:999px;
+        background:linear-gradient(150deg,#7e1b12,#460808);
+        color:#c9a24b;border:1.5px solid #c9a24b;
+        font-size:1.5rem;line-height:1;cursor:pointer;
+        display:flex;align-items:center;justify-content:center;padding:0;
+      }
+      .viewer-close{
+        position:absolute;top:14px;right:16px;width:42px;height:42px;border-radius:999px;
+        background:linear-gradient(150deg,#7e1b12,#460808);
+        color:#c9a24b;border:1.5px solid #c9a24b;
+        font-size:1.35rem;line-height:1;cursor:pointer;
+        display:flex;align-items:center;justify-content:center;padding:0;
+      }
+      .viewer-caption{color:#f4ead3;font-size:.92rem;font-style:italic;text-align:center}
+      .viewer-dots{display:flex;gap:8px}
+      .viewer-dot{
+        width:10px;height:10px;border-radius:999px;border:1.5px solid #c9a24b;
+        background:transparent;cursor:pointer;padding:0;
+      }
+      .viewer-dot.active{background:#c9a24b}
+      @media (max-width:560px){
+        .viewer-nav{width:38px;height:38px;font-size:1.25rem}
+        .viewer-img{max-width:calc(100vw - 108px)}
+      }
     </style>
   </head>
   <body>
@@ -614,6 +667,19 @@
       </div>
     </div>
 
+    <!-- Visionneuse photos des ebooks (markup AVANT le script : le JS y accède dès son exécution) -->
+    <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Aperçu photos de l'ebook">
+      <button class="viewer-close" id="viewerClose" type="button" aria-label="Fermer">×</button>
+      <div class="viewer-title" id="viewerTitle"></div>
+      <div class="viewer-stage">
+        <button class="viewer-nav viewer-prev" id="viewerPrev" type="button" aria-label="Photo précédente">‹</button>
+        <img class="viewer-img" id="viewerImg" src="" alt="" />
+        <button class="viewer-nav viewer-next" id="viewerNext" type="button" aria-label="Photo suivante">›</button>
+      </div>
+      <div class="viewer-caption" id="viewerCaption"></div>
+      <div class="viewer-dots" id="viewerDots"></div>
+    </div>
+
     <script>
       /* ---------- Pixel Meta — chargé uniquement après consentement ---------- */
       var BP_CONSENT_KEY = "bp-cookie-consent";
@@ -684,6 +750,7 @@
         img.alt = b.alt;
         img.loading = "eager";
         figure.appendChild(img);
+        figure.appendChild(el("span", "card-view-chip", "Aperçu · 3 photos"));
         card.appendChild(figure);
 
         var body = el("div", "card-body");
@@ -709,12 +776,14 @@
             a.addEventListener("click", function () { bpTrackInitiateCheckout(titre, prix); });
           })(b.titre, prix);
           a.setAttribute("data-checkout-title", b.titre);
+          a.addEventListener("click", function (e) { e.stopPropagation(); });
           row.appendChild(a);
         } else {
           var btn = el("button", "btn btn-soon", "Acheter");
           btn.type = "button";
           btn.disabled = true;
           btn.setAttribute("aria-disabled", "true");
+          btn.addEventListener("click", function (e) { e.stopPropagation(); });
           row.appendChild(btn);
         }
         body.appendChild(row);
@@ -722,8 +791,102 @@
         body.appendChild(el("p", "status" + (b.lien ? " ok" : ""), b.lien ? "Disponible — paiement en ligne" : "Bientôt disponible"));
 
         card.appendChild(body);
+        (function (book) {
+          card.addEventListener("click", function () { openViewer(book); });
+        })(b);
         grid.appendChild(card);
       });
+
+      /* ============================================================
+         VISIONNEUSE PHOTOS — un clic sur une carte ouvre les
+         3 photos du livre (couverture, intérieur — aperçu,
+         tableau des morceaux) : swipe tactile, flèches et points.
+         Les URL des photos 2 et 3 se déduisent de la couverture
+         en remplaçant « -01.jpg » par « -02.jpg » / « -03.jpg ».
+         ============================================================ */
+      var viewer = document.getElementById("viewer");
+      var viewerImg = document.getElementById("viewerImg");
+      var viewerTitle = document.getElementById("viewerTitle");
+      var viewerCaption = document.getElementById("viewerCaption");
+      var viewerDots = document.getElementById("viewerDots");
+      var VIEWER_LABELS = ["Couverture", "Intérieur — aperçu", "Le tableau des morceaux"];
+      var viewerPhotos = [];
+      var viewerIndex = 0;
+
+      function viewerShow(i) {
+        if (!viewerPhotos.length) return;
+        viewerIndex = ((i % viewerPhotos.length) + viewerPhotos.length) % viewerPhotos.length;
+        viewerImg.src = viewerPhotos[viewerIndex];
+        viewerImg.alt = VIEWER_LABELS[viewerIndex];
+        viewerCaption.textContent = VIEWER_LABELS[viewerIndex];
+        var dots = viewerDots.children;
+        for (var d = 0; d < dots.length; d++) {
+          dots[d].classList.toggle("active", d === viewerIndex);
+        }
+      }
+
+      function openViewer(book) {
+        viewerPhotos = [
+          book.img,
+          book.img.replace("-01.jpg", "-02.jpg"),
+          book.img.replace("-01.jpg", "-03.jpg")
+        ];
+        viewerTitle.textContent = book.titre;
+        viewerDots.innerHTML = "";
+        viewerPhotos.forEach(function (src, i) {
+          var dot = el("button", "viewer-dot");
+          dot.type = "button";
+          dot.setAttribute("aria-label", VIEWER_LABELS[i]);
+          (function (idx) {
+            dot.addEventListener("click", function (e) { e.stopPropagation(); viewerShow(idx); });
+          })(i);
+          viewerDots.appendChild(dot);
+        });
+        viewer.hidden = false;
+        document.body.style.overflow = "hidden";
+        viewerShow(0);
+      }
+
+      function closeViewer() {
+        viewer.hidden = true;
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("viewerPrev").addEventListener("click", function (e) { e.stopPropagation(); viewerShow(viewerIndex - 1); });
+      document.getElementById("viewerNext").addEventListener("click", function (e) { e.stopPropagation(); viewerShow(viewerIndex + 1); });
+      document.getElementById("viewerClose").addEventListener("click", function (e) { e.stopPropagation(); closeViewer(); });
+      viewer.addEventListener("click", function (e) {
+        if (e.target === viewer || e.target.classList.contains("viewer-stage")) closeViewer();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (viewer.hidden) return;
+        if (e.key === "Escape") closeViewer();
+        else if (e.key === "ArrowLeft") viewerShow(viewerIndex - 1);
+        else if (e.key === "ArrowRight") viewerShow(viewerIndex + 1);
+      });
+
+      /* Swipe tactile */
+      var viewerTouchX = null;
+      viewer.addEventListener("touchstart", function (e) {
+        viewerTouchX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      viewer.addEventListener("touchend", function (e) {
+        if (viewerTouchX === null) return;
+        var dx = e.changedTouches[0].clientX - viewerTouchX;
+        viewerTouchX = null;
+        if (Math.abs(dx) < 40) return;
+        viewerShow(dx < 0 ? viewerIndex + 1 : viewerIndex - 1);
+      }, { passive: true });
+
+      /* Ouverture directe par le hash : #apercu-<n> (n = numéro du livre) */
+      (function () {
+        var m = /#apercu-(\d+)/.exec(window.location.hash || "");
+        if (!m) return;
+        var num = parseInt(m[1], 10);
+        for (var i = 0; i < ebooks.length; i++) {
+          if (ebooks[i].n === num) { openViewer(ebooks[i]); break; }
+        }
+      })();
 
       /* ============================================================
          AFFICHES DE DÉCOUPE — LIENS DE PAIEMENT (à compléter)
@@ -906,5 +1069,6 @@
         });
       }
     </script>
+
   </body>
 </html>
