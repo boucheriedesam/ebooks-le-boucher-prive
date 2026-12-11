@@ -724,7 +724,7 @@
         { n: 3,  titre: "Le porc de A à Z : morceaux, cuissons, recettes", accroche: "Tu achètes du porc. Tu le rates une fois sur deux. Ce livre change ça.", pages: 12, img: "assets/le-porc-de-a-a-z-01.jpg", alt: "Couverture de l'ebook Le porc de A à Z", lien: "https://buy.stripe.com/9B6dR80VY368fhs9JK4ZG05" },
         { n: 4,  titre: "L'agneau et le veau : les morceaux nobles sans se tromper", accroche: "Un gigot sec à Pâques, une blanquette sans goût : ça ne t'arrivera plus.", pages: 12, img: "assets/l-agneau-et-le-veau-01.jpg", alt: "Couverture de l'ebook L'agneau et le veau", lien: "https://buy.stripe.com/28EcN47kmcGIc5g8FG4ZG03" },
         { n: 5,  titre: "La volaille fermière : choisir, découper, cuire", accroche: "Ne sers plus jamais un poulet sec à ta famille.", pages: 12, img: "assets/la-volaille-fermiere-01.jpg", alt: "Couverture de l'ebook La volaille fermière", lien: "https://buy.stripe.com/4gM7sKfQS2242uGg884ZG02" },
-        { n: 6,  titre: "Les marinades et assaisonnements qui changent tout", accroche: "Le goût ne se joue pas à la cuisson. Il se prépare la veille.", pages: 12, img: "assets/les-marinades-et-assaisonnements-01.jpg", alt: "Couverture de l'ebook Les marinades et assaisonnements qui changent tout", lien: "https://buy.stripe.com/28EfZg8oq9uw3yK2hi4ZG06" },
+        { n: 6,  titre: "Marinades de boucher", accroche: "Le goût ne se joue pas à la cuisson. Il se prépare la veille.", pages: 12, img: "assets/les-marinades-et-assaisonnements-01.jpg", alt: "Couverture de l'ebook Marinades de boucher", lien: "https://buy.stripe.com/28EfZg8oq9uw3yK2hi4ZG06" },
         { n: 7,  titre: "La conservation de la viande : congeler, maturer, ne rien gaspiller", accroche: "Ta viande ne mérite pas la poubelle.", pages: 12, img: "assets/la-conservation-de-la-viande-01.jpg", alt: "Couverture de l'ebook La conservation de la viande", lien: "https://buy.stripe.com/6oU28qcEG6ikg1w6xy4ZG07" },
         { n: 8,  titre: "Le barbecue parfait : viandes, cuissons, timing", accroche: "Fini la viande sèche, les saucisses brûlées et les invités qui mâchent en silence.", pages: 12, img: "assets/le-barbecue-parfait-01.jpg", alt: "Couverture de l'ebook Le barbecue parfait", lien: "https://buy.stripe.com/8x2cN43469uw9X85tu4ZG08" },
         { n: 9,  titre: "Les abats : les cuisiner comme un chef", accroche: "Le morceau à 5 € que les grands chefs servent à 25 €.", pages: 12, img: "assets/les-abats-01.jpg", alt: "Couverture de l'ebook Les abats : les cuisiner comme un chef", lien: "https://buy.stripe.com/7sYeVcdIKbCE7P01de4ZG09" },
@@ -750,7 +750,7 @@
         img.alt = b.alt;
         img.loading = "eager";
         figure.appendChild(img);
-        figure.appendChild(el("span", "card-view-chip", "Aperçu · 3 photos"));
+        figure.appendChild(el("span", "card-view-chip", "Aperçu · 4 photos"));
         card.appendChild(figure);
 
         var body = el("div", "card-body");
@@ -799,17 +799,19 @@
 
       /* ============================================================
          VISIONNEUSE PHOTOS — un clic sur une carte ouvre les
-         3 photos du livre (couverture, intérieur — aperçu,
-         tableau des morceaux) : swipe tactile, flèches et points.
-         Les URL des photos 2 et 3 se déduisent de la couverture
-         en remplaçant « -01.jpg » par « -02.jpg » / « -03.jpg ».
+         4 photos du livre (couverture, le livre en 3D,
+         intérieur — aperçu, tableau des morceaux) : swipe
+         tactile, flèches et points.
+         Les URL des photos 2 à 4 se déduisent de la couverture
+         en remplaçant « -01.jpg » par « -02.jpg », « -03.jpg »
+         ou « -04.jpg ».
          ============================================================ */
       var viewer = document.getElementById("viewer");
       var viewerImg = document.getElementById("viewerImg");
       var viewerTitle = document.getElementById("viewerTitle");
       var viewerCaption = document.getElementById("viewerCaption");
       var viewerDots = document.getElementById("viewerDots");
-      var VIEWER_LABELS = ["Couverture", "Intérieur — aperçu", "Le tableau des morceaux"];
+      var VIEWER_LABELS = ["Couverture", "Le livre en 3D", "Intérieur — aperçu", "Le tableau des morceaux"];
       var viewerPhotos = [];
       var viewerIndex = 0;
 
@@ -829,7 +831,8 @@
         viewerPhotos = [
           book.img,
           book.img.replace("-01.jpg", "-02.jpg"),
-          book.img.replace("-01.jpg", "-03.jpg")
+          book.img.replace("-01.jpg", "-03.jpg"),
+          book.img.replace("-01.jpg", "-04.jpg")
         ];
         viewerTitle.textContent = book.titre;
         viewerDots.innerHTML = "";
