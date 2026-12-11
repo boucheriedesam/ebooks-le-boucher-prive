@@ -125,6 +125,8 @@
         border:1.5px solid var(--terra-deep);box-shadow:none;
       }
       .btn-ghost:hover{background:var(--cream-soft);color:var(--terra-deeper);box-shadow:none}
+      .broche-row{margin-top:10px}
+      .btn-broche{width:100%}
       .hero-facts{
         display:flex;flex-wrap:wrap;gap:4px 0;margin:8px 0 0;padding:0;list-style:none;
       }
@@ -719,8 +721,8 @@
       var STRIPE_1 = "https://buy.stripe.com/cNieVcbAC3683yK7BC4ZG00";
       var ebooks = [
         { n: 12, titre: "Spécial Noël : préparation pour les fêtes", accroche: "Cette année, c'est toi qui régales à Noël.", pages: 20, prix: 12.99, img: "assets/special-noel-01.jpg", alt: "Couverture de l'ebook Spécial Noël", lien: "https://www.etsy.com/listing/4636656763/special-noel-preparation-pour-les-fetes" },
-        { n: 1,  titre: "Les 7 secrets des bouchers parisiens", accroche: "Ne paie plus jamais le prix d'un faux-filet pour une semelle.", pages: 12, img: "assets/les-7-secrets-des-bouchers-parisiens-01.jpg", alt: "Couverture de l'ebook Les 7 secrets des bouchers parisiens", lien: STRIPE_1 },
-        { n: 2,  titre: "Les 10 coupes de bœuf à connaître (et comment les cuire)", accroche: "La bonne coupe, la bonne cuisson — et fini la viande dure, sèche et sans goût.", pages: 11, img: "assets/les-10-coupes-de-boeuf-01.jpg", alt: "Couverture de l'ebook Les 10 coupes de bœuf à connaître", lien: "https://buy.stripe.com/4gM00i8oq6ik0mybRS4ZG01" },
+        { n: 1,  titre: "Les 7 secrets des bouchers parisiens", accroche: "Ne paie plus jamais le prix d'un faux-filet pour une semelle.", pages: 12, img: "assets/les-7-secrets-des-bouchers-parisiens-01.jpg", alt: "Couverture de l'ebook Les 7 secrets des bouchers parisiens", lien: STRIPE_1, broche: "https://www.amazon.fr/dp/B0HTYF79C1" },
+        { n: 2,  titre: "Les 10 coupes de bœuf à connaître (et comment les cuire)", accroche: "La bonne coupe, la bonne cuisson — et fini la viande dure, sèche et sans goût.", pages: 11, img: "assets/les-10-coupes-de-boeuf-01.jpg", alt: "Couverture de l'ebook Les 10 coupes de bœuf à connaître", lien: "https://buy.stripe.com/4gM00i8oq6ik0mybRS4ZG01", broche: "https://www.amazon.fr/dp/B0HV3DNN31" },
         { n: 3,  titre: "Le porc de A à Z : morceaux, cuissons, recettes", accroche: "Tu achètes du porc. Tu le rates une fois sur deux. Ce livre change ça.", pages: 12, img: "assets/le-porc-de-a-a-z-01.jpg", alt: "Couverture de l'ebook Le porc de A à Z", lien: "https://buy.stripe.com/9B6dR80VY368fhs9JK4ZG05" },
         { n: 4,  titre: "L'agneau et le veau : les morceaux nobles sans se tromper", accroche: "Un gigot sec à Pâques, une blanquette sans goût : ça ne t'arrivera plus.", pages: 12, img: "assets/l-agneau-et-le-veau-01.jpg", alt: "Couverture de l'ebook L'agneau et le veau", lien: "https://buy.stripe.com/28EcN47kmcGIc5g8FG4ZG03" },
         { n: 5,  titre: "La volaille fermière : choisir, découper, cuire", accroche: "Ne sers plus jamais un poulet sec à ta famille.", pages: 12, img: "assets/la-volaille-fermiere-01.jpg", alt: "Couverture de l'ebook La volaille fermière", lien: "https://buy.stripe.com/4gM7sKfQS2242uGg884ZG02" },
@@ -787,6 +789,17 @@
           row.appendChild(btn);
         }
         body.appendChild(row);
+
+        if (b.broche) {
+          var brow = el("div", "broche-row");
+          var ba = el("a", "btn btn-ghost btn-broche", "Broché — sur Amazon");
+          ba.href = b.broche;
+          ba.target = "_blank";
+          ba.rel = "noopener";
+          ba.addEventListener("click", function (e) { e.stopPropagation(); });
+          brow.appendChild(ba);
+          body.appendChild(brow);
+        }
 
         body.appendChild(el("p", "status" + (b.lien ? " ok" : ""), b.lien ? "Disponible — paiement en ligne" : "Bientôt disponible"));
 
